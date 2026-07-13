@@ -94,7 +94,17 @@ def load_data() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
         customers_df['Churn_Probability'] = np.random.uniform(0, 1, n_customers)
         customers_df['Risk_Tier'] = pd.cut(customers_df['Churn_Probability'], bins=[-0.1, 0.3, 0.7, 1.0], labels=['Low', 'Medium', 'High'])
 
-        inventory_df = pd.DataFrame({"SKU": [f"SKU-{i:04d}" for i in range(1, 301)], "Category": np.random.choice(["Electronics", "Apparel", "Home Goods", "Consumables"], 301), "Unit_Cost": np.random.uniform(10, 800, 301), "Current_Stock": np.random.randint(5, 800, 301), "Forecasted_30D_Demand": np.random.randint(20, 900, 301), "Lead_Time_Days": np.random.randint(2, 14, 301), "Status": np.random.choice(["Critical", "Healthy"], 301), "Recommended_Order_Qty": np.random.randint(0, 200, 301)})
+        # FIXED: Array lengths are now perfectly aligned at exactly 300 items per column
+        inventory_df = pd.DataFrame({
+            "SKU": [f"SKU-{i:04d}" for i in range(1, 301)], 
+            "Category": np.random.choice(["Electronics", "Apparel", "Home Goods", "Consumables"], 300), 
+            "Unit_Cost": np.random.uniform(10, 800, 300), 
+            "Current_Stock": np.random.randint(5, 800, 300), 
+            "Forecasted_30D_Demand": np.random.randint(20, 900, 300), 
+            "Lead_Time_Days": np.random.randint(2, 14, 300), 
+            "Status": np.random.choice(["Critical", "Healthy"], 300), 
+            "Recommended_Order_Qty": np.random.randint(0, 200, 300)
+        })
         inventory_df["Capital_Required"] = inventory_df["Recommended_Order_Qty"] * inventory_df["Unit_Cost"]
         inventory_df["Reorder_Point"] = inventory_df["Current_Stock"] + 10
 
